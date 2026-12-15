@@ -1,0 +1,30 @@
+# Core
+torch>=2.1.0
+transformers>=4.51.0
+peft>=0.20.0
+accelerate>=0.34.0
+safetensors
+
+# Inference / generation
+sentencepiece
+tokenizers
+
+# Training
+datasets
+numpy
+
+# ALFWorld
+alfworld[full]
+
+# BabyAI / MiniGrid
+minigrid
+babyai-text   # or: pip install git+https://github.com/MathiasGrabowski/babyai-text
+
+# ScienceWorld
+scienceworld
+
+# Qwen executor
+# transformers already covers Qwen3; no extra package needed
+
+# BFCL (install separately following bfcl/README.md)
+# gorilla-bfcl  # see bfcl/README.md for patching instructions

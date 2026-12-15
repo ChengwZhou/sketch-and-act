@@ -1,0 +1,40 @@
+# LLaDA-8B-Instruct configuration for Plan-and-Patch
+# Paper: "Plan-and-Patch: Diffusion Language Models for Agentic Planning"
+# Decoding settings from Table A.11
+
+model_type: llada
+model_path: /path/to/LLaDA-8B-Instruct
+dtype: bfloat16
+device: cuda
+
+# Plan generation settings (Table A.11)
+generation:
+  block_size: 4               # Block-decoding block size
+  confidence_threshold: 0.95  # Confidence threshold for token commitment
+  steps: 128                  # Diffusion denoising steps
+  max_gen_length: 1024        # Max tokens to generate for a plan
+  temperature: 0.0            # Greedy decoding
+
+# Plan repair settings — full-canvas infilling with RelaxedConfidence (Table A.11)
+# Note: Older LLaDA checkpoints may not support RelaxedConfidence kwargs;
+# the LLaDAPlanner will automatically fall back to standard block-decoding.
+repair:
+  block_size: 256             # Full canvas (no blocking during repair)
+  confidence_threshold: 0.95  # RelaxedConfidence threshold (if supported)
+  eta_min: 0.7                # RelaxedConfidence eta_min (if supported)
+  kappa: 0.7                  # RelaxedConfidence kappa (if supported)
+  radius: 4                   # RelaxedConfidence radius (if supported)
+  steps: 128                  # Denoising steps for repair
+  canvas_multiplier: 2        # K0 = 2 * |original_region_tokens|
+
+# Multi-GPU settings
+multi_gpu:
+  mode: device_map_auto       # "device_map_auto" or "ddp"
+  n_gpus: 1                   # Number of GPUs to use
+
+# Evaluation settings (Section 4)
+evaluation:
+  num_exams: 134              # Number of ALFWorld test tasks
+  max_steps: 60               # Max leaf steps per episode
+  max_repair_attempts: 1      # Max repair cycles per episode
+  max_episode_tokens: 1000    # Token budget per episode (informational)
